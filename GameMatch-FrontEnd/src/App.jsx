@@ -1,4 +1,4 @@
-import {Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import Home from './pages/Home.jsx';
@@ -11,26 +11,36 @@ import Favorites from './pages/Favorites.jsx';
 import Profile from './pages/Profile.jsx';
 import NotFound from './pages/NotFound.jsx';
 
-export default function App(){
-  return(
-    <div className="app">
-      <Navbar />
-      <main className="container">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/activities" element={<Activities />} />
- 
-         <Route path="/preferences" element={<ProtectedRoute><Preferences /></ProtectedRoute>} />
-         <Route path="/results" element={<ProtectedRoute><Results /></ProtectedRoute>} />
-         <Route path="/favorites" element={<ProtectedRoute><Favorites /></ProtectedRoute>} />
-         <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+export default function App() {
+  const { pathname } = useLocation();
+  const isLanding = pathname === '/';
 
-         <Route path="*" element={<NotFound />} />
-        </Routes>
-      </main>
-    <footer className="footer">GameMatch. Find your perfect liesure activity</footer>
+  return (
+    <div className={`app ${isLanding ? 'app-landing' : ''}`}>
+      <Navbar />
+      {isLanding ? (
+        <main className="full-bleed">
+          <Routes>
+            <Route path="/" element={<Home />} />
+          </Routes>
+        </main>
+      ) : (
+        <main className="container">
+          <Routes>
+            <Route path="/register" element={<Register />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/activities" element={<Activities />} />
+            <Route path="/preferences" element={<ProtectedRoute><Preferences /></ProtectedRoute>} />
+            <Route path="/results"     element={<ProtectedRoute><Results /></ProtectedRoute>} />
+            <Route path="/favorites"   element={<ProtectedRoute><Favorites /></ProtectedRoute>} />
+            <Route path="/profile"     element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </main>
+      )}
+      {!isLanding && (
+        <footer className="footer">GameMatch · Find your perfect leisure activity</footer>
+      )}
     </div>
   );
 }
