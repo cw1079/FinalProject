@@ -1,7 +1,10 @@
+const ACCENTS = ['#ff5c7a', '#7c5cff', '#19c8b8', '#ffb020', '#5c9dff'];
+
 
 function ActivityCard({ activity, onFavorite, onUnfavorite, favorite = false}){
+    const accent = ACCENTS[activity.activity_id % ACCENTS.length];
     return(
-      <article className="card">
+      <article className="card" style={{ borderTopColor: accent, borderTopWidth: 4}}> 
         <header className="card-head">
             <h3>{activity.name}</h3>
             {activity.score !== undefined && <span className="badge">Score: {activity.score}</span>}

@@ -1,5 +1,12 @@
 function Loader(){
-    return <div className="loader">Loading...</div>;
+    return(
+     <div className="loader">
+        <div className="loader-dot" />
+        <div className="loader-dot" />
+        <div className="loader-dot" />
+        <div className="loader-dot" />
+        </div>
+        );
 }
 
 export default Loader;

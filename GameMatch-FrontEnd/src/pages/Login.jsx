@@ -36,8 +36,12 @@ export default function Login(){
         <ErrorBanner message={error} />
         <form onSubmit={onSubmit} noValidate>
         <label>Username
-         <input value={form.username} onChange={(e) => setForm({ ...form, password:
-        e.target.value})} required />
+         <input type = "text" value={form.username} onChange={(e) => setForm({ ...form, username:
+        e.target.value})} required autoComplete="username"/>
+        </label>
+        <label>Password
+         <input type="password" value={form.password} onChange={(e) => setForm({ ...form, password: 
+        e.target.value})} required autoComplete="current-password"/>
         </label>
           <button className="btn btn-primary" disabled={busy}>{busy ? 'Logging in...' : 'Log in'}</button>  
             </form> 

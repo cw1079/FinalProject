@@ -16,7 +16,7 @@ export default function App() {
   const isLanding = pathname === '/';
 
   return (
-    <div className={`app ${isLanding ? 'app-landing' : ''}`}>
+    <div className={`app ${isLanding ? 'app-landing' : 'app-light'}`}>
       <Navbar />
       {isLanding ? (
         <main className="full-bleed">
