@@ -28,6 +28,7 @@ export const api = {
 
     categories: () => request('/categories'),
     activities: () => request('/activities'),
+    activity: (id) => request(`/activities/${encodeURIComponent(id)}`),
     recommend: (prefs) => request('/recommend', {method: 'POST', body: prefs}),
 
     favorites: () => request('/favorites'),

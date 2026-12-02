@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 const ACCENTS = ['#ff5c7a', '#7c5cff', '#19c8b8', '#ffb020', '#5c9dff'];
 
 
@@ -6,7 +8,11 @@ function ActivityCard({ activity, onFavorite, onUnfavorite, favorite = false}){
     return(
       <article className="card" style={{ borderTopColor: accent, borderTopWidth: 4}}> 
         <header className="card-head">
-            <h3>{activity.name}</h3>
+            <h3>
+                <Link className="card-link" to={`/activities/${activity.activity_id}`} state={{ fromCard: true }}>
+                    {activity.name}
+                </Link>
+            </h3>
             {activity.score !== undefined && <span className="badge">Score: {activity.score}</span>}
         </header>
         <p className="desc">{activity.description}</p>

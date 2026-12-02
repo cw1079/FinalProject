@@ -4,4 +4,6 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  // Forward /api requests to the Express backend (GameMatch-BackEnd)
+  server: { proxy: { '/api': 'http://localhost:3000' } },
 })
