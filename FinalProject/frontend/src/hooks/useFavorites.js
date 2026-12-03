@@ -1,3 +1,7 @@
+/**
+ * Custom hook for managing user favorites.
+ * Syncs the local favorite state with the backend and provides methods to toggle favorites.
+ */
 import { useState, useEffect, useCallback } from 'react';
 import { api } from '../api.js';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -8,6 +12,9 @@ export function useFavorites() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
+  /**
+   * Fetches the user's favorite activity IDs from the backend.
+   */
   const fetchFavorites = useCallback(async () => {
     if (!user) {
       setFavoriteIds(new Set());
@@ -25,10 +32,15 @@ export function useFavorites() {
     }
   }, [user]);
 
+  // Automatically fetch favorites whenever the user logs in or out.
   useEffect(() => {
     fetchFavorites();
   }, [fetchFavorites]);
 
+  /**
+   * Toggles the favorite status of a specific activity.
+   * Updates local state immediately and rolls back/refetches on error.
+   */
   const toggleFavorite = async (activityId) => {
     if (!user) return;
     
@@ -51,11 +63,14 @@ export function useFavorites() {
       }
     } catch (err) {
       setError(err.message);
-      // Re-fetch to be safe
+      // In case of error, re-fetch favorites from server to ensure data integrity
       fetchFavorites();
     }
   };
 
+  /**
+   * Helper function to check if a specific activity is favorited.
+   */
   const isFavorite = (activityId) => favoriteIds.has(activityId);
 
   return { favoriteIds, toggleFavorite, isFavorite, loading, error, refresh: fetchFavorites };

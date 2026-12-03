@@ -1,6 +1,8 @@
-// config/mysql.js
-// Creates ONE shared connection pool to the MySQL database (Google Cloud SQL).
-// Every route imports this pool and runs parameterized queries with pool.query(sql, [values]).
+/**
+ * Database configuration.
+ * Creates a shared connection pool to the MySQL database.
+ * Routes import this pool to execute parameterized queries.
+ */
 const fs = require('node:fs');
 const net = require('node:net');
 const path = require('node:path');
@@ -16,6 +18,7 @@ const serverName = process.env.DB_TLS_SERVER_NAME;
 const caPath = process.env.DB_TLS_CA_PATH;
 let tcp = { host, port };
 
+// Configuration for TLS connection (required for some Cloud SQL setups)
 if (!socketPath && (serverName || caPath)) {
   if (!serverName || !caPath) {
     throw new Error('Set both DB_TLS_SERVER_NAME and DB_TLS_CA_PATH to enable MySQL TLS.');
@@ -41,7 +44,7 @@ const pool = mysql.createPool({
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
   waitForConnections: true,
-  connectionLimit: 5, // small limit: Cloud SQL sandbox tier has few connections
+  connectionLimit: 5, // small limit suitable for low-tier Cloud SQL instances
 });
 
 module.exports = pool;

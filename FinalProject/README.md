@@ -43,7 +43,7 @@
 - [x] Normalized database schema (BCNF-compliant)
 - [x] Server-side & Client-side validation
 - [x] Responsive React UI
-- [x] Documentation & Author Identification
+- [x] Documentation & Project Identification
 - [x] Team Contribution Report (ranking.html)
 - [x] Project Report & Description
 - [x] User Authentication & Sessions (Extra Credit)

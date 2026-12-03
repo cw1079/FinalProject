@@ -1,3 +1,7 @@
+/**
+ * Favorites Page.
+ * Displays a list of activities favorited by the current user.
+ */
 import { useEffect, useState } from 'react';
 import { api } from '../api.js';
 import ActivityCard from '../components/ActivityCard.jsx';
@@ -12,6 +16,9 @@ export default function Favorites() {
   const { user } = useAuth();
   const { isFavorite, toggleFavorite, error: favError } = useFavorites();
 
+  /**
+   * Loads the user's favorites from the API.
+   */
   const load = () => {
     api.favorites()
       .then((data) => setFavs(data.favorites || []))
@@ -20,10 +27,13 @@ export default function Favorites() {
 
   useEffect(load, []);
 
-  // When toggling on the Favorites page, we might want to remove it from the list
+  /**
+   * Specialized toggle handler for the favorites page.
+   * Removes the activity from the local list immediately when unfavorited.
+   */
   const onToggle = async (id) => {
     await toggleFavorite(id);
-    // If it was already a favorite, it's now removed, so update local list
+    // Remove the item from local state if it's no longer a favorite
     setFavs((prev) => prev.filter((f) => f.activity_id !== id));
   };
 

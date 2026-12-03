@@ -1,3 +1,8 @@
+/**
+ * Navbar Component.
+ * The primary navigation header for the application.
+ * Handles user logout and implements a "hide on scroll down, show on scroll up" behavior.
+ */
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -7,10 +12,12 @@ export default function Navbar() {
   const navigate = useNavigate();
   const [hidden, setHidden] = useState(false);
 
+  // Effect to handle the sticky navbar behavior
   useEffect(() => {
     let lastY = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
+      // Hide navbar if we've scrolled down more than 120px, show it when scrolling up
       setHidden(y > 120 && y > lastY);
       lastY = y;
     };
@@ -18,6 +25,9 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  /**
+   * Logs out the user and redirects to the landing page.
+   */
   const handleLogout = async () => {
     await logout();
     navigate('/');

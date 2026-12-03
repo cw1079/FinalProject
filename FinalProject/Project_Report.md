@@ -2,7 +2,6 @@
 
 ## Project Overview
 **Course:** CS340 - Introduction to Databases  
-**Author:** Luis  
 **Submission Date:** 2026-12-03  
 
 GameMatch is a leisure activity recommendation system designed to help users find activities that match their current preferences for setting, social style, energy level, and time availability.

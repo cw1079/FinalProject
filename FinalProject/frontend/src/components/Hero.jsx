@@ -1,3 +1,8 @@
+/**
+ * Hero Component.
+ * The primary landing section for the application.
+ * Features an immersive background with parallax and fade effects linked to scroll progress.
+ */
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useScrollProgress } from '../hooks/useScrollProgress';
@@ -5,6 +10,8 @@ import { useScrollProgress } from '../hooks/useScrollProgress';
 export default function Hero() {
   const { user } = useAuth();
   const { scrollY } = useScrollProgress();
+  
+  // Calculate fade and lift effects based on scroll position
   const fade = Math.max(0, 1 - scrollY / 500);
   const lift = Math.min(scrollY * 0.35, 160);
 
@@ -13,6 +20,7 @@ export default function Hero() {
       className="hero-immersive"
       style={{
         backgroundImage: "url('/images/hero-chess.jpg')",
+        // Subtle parallax effect on background image
         backgroundPosition: `center ${Math.min(100, scrollY * 0.05)}%`,
       }}
     >

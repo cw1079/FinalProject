@@ -1,3 +1,8 @@
+/**
+ * Home Page (Landing Page).
+ * Provides an overview of the GameMatch application, its features, and how it works.
+ * Includes interactive scroll-reveal animations and a calls-to-action for users.
+ */
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import Hero from '../components/Hero.jsx';
@@ -6,6 +11,7 @@ import Reveal from '../components/Reveal.jsx';
 import Parallax from '../components/Parallax.jsx';
 import '../styles/home.css';
 
+// Feature cards data
 const FEATURES = [
   { icon: '♟️', title: 'Ranked by your vibe', text: 'Setting, energy, social style and time are weighted into a single score — so the top card is genuinely your best match, not a random pick.' },
   { icon: '🎲', title: 'Every kind of leisure', text: 'Board games, indoor games, outdoor sports, arcade games, quiet reading, friends — over a dozen categories and growing.' },
@@ -17,9 +23,10 @@ export default function Home() {
     const { user } = useAuth();
     return (
         <div className="landing">
+            {/* The main hero banner */}
             <Hero />
 
-            {/* Feature strip */}
+            {/* Feature strip section */}
             <section className="features">
                 {FEATURES.map((f, i) => (
                 <Reveal key={f.title} delay={i * 100} className="feature-card">
@@ -30,7 +37,7 @@ export default function Home() {
                 ))}
             </section>
 
-            {/* Story 1 - problem & idea */}
+            {/* Story 1 - Explaining the problem GameMatch solves */}
             <StorySection eyebrow="The problem"
             title="Deciding is harder than doing."
             image="/images/board-games.jpg">
@@ -45,7 +52,8 @@ export default function Home() {
                  score that shows exactly why it's on top.
                 </p>
             </StorySection>
-       {/* Story 2 — the model, dark parallax */}
+
+       {/* Story 2 — Explaining the ranking model with a parallax effect */}
       <Parallax image="/images/chess-grandmaster.jpg" overlay="rgba(6,10,28,0.72)">
         <Reveal className="story-overlay-card">
           <p className="eyebrow">The model</p>
@@ -56,7 +64,7 @@ export default function Home() {
             solo, high-focus, four hours.
           </p>
           <p>
-            Each of the fourteen seed activities in GameMatch is tagged on four axes —
+            Each of the activities in GameMatch is tagged on four axes —
             <strong> setting</strong> (indoor / outdoor / either),
             <strong> social style</strong> (solo / social / either),
             <strong> energy level</strong> (low / medium / high), and a
@@ -66,7 +74,7 @@ export default function Home() {
         </Reveal>
       </Parallax>
 
-      {/* Story 3 — ranking statement, right-aligned */}
+      {/* Story 3 — Detailed breakdown of the ranking algorithm */}
       <StorySection
         eyebrow="The ranking"
         title="Visible scoring, not a black box."
@@ -84,12 +92,12 @@ export default function Home() {
         </p>
         <p>
           Ties are broken alphabetically so results are stable across refreshes. The full
-          statement is in the project report and implemented verbatim as a single SQL query
+          statement is implemented verbatim as a single SQL query
           inside the recommend route — no application-layer sorting.
         </p>
       </StorySection>
 
-      {/* How it works */}
+      {/* "How it works" step-by-step section */}
       <section className="how">
         <Reveal><h2 className="how-title">How it works</h2></Reveal>
         <ol className="how-steps">
@@ -108,7 +116,7 @@ export default function Home() {
         </ol>
       </section>
 
-      {/* Closing CTA */}
+      {/* Final call-to-action */}
       <section className="cta-closing">
         <Reveal>
           <h2>What will you do with your next ninety minutes?</h2>

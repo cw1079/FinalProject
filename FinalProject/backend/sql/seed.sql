@@ -1,9 +1,5 @@
--- GameMatch/sql/seed.sql
--- Project: GameMatch - CS340 Final Project
--- Author: Luis [Full Name Placeholder]
--- Date: 2026-12-03
--- Purpose: Sample data for categories and activities.
-
+-- Seed data for GameMatch.
+-- Populates categories and activities with initial sample data.
 -- Run this after schema.sql to load the sample data.
 START TRANSACTION;
 

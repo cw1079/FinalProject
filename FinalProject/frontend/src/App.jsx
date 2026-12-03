@@ -1,3 +1,8 @@
+/**
+ * Main Application Component.
+ * Sets up routing for all pages and provides the primary layout structure.
+ * Handles conditional layout for the landing page vs. other pages.
+ */
 import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
@@ -19,6 +24,8 @@ export default function App() {
   return (
     <div className={`app ${isLanding ? 'app-landing' : 'app-light'}`}>
       <Navbar />
+      
+      {/* Landing page uses a full-bleed layout, while other pages use a centered container */}
       {isLanding ? (
         <main className="full-bleed">
           <Routes>
@@ -32,14 +39,19 @@ export default function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/activities" element={<Activities />} />
             <Route path="/activities/:id" element={<ActivityDetails />} />
+            
+            {/* Authenticated routes */}
             <Route path="/preferences" element={<ProtectedRoute><Preferences /></ProtectedRoute>} />
             <Route path="/results"     element={<ProtectedRoute><Results /></ProtectedRoute>} />
             <Route path="/favorites"   element={<ProtectedRoute><Favorites /></ProtectedRoute>} />
             <Route path="/profile"     element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+            
+            {/* Catch-all for 404 Not Found */}
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
       )}
+      
       {!isLanding && (
         <footer className="footer">GameMatch · Find your perfect leisure activity</footer>
       )}

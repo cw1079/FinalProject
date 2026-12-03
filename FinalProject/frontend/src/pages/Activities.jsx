@@ -1,3 +1,7 @@
+/**
+ * Activities Page.
+ * Displays a list of all activities available in the system.
+ */
 import { useEffect, useState } from 'react';
 import { api } from '../api.js';
 import ActivityCard from '../components/ActivityCard.jsx';
@@ -12,6 +16,7 @@ export default function Activities() {
   const { user } = useAuth();
   const { isFavorite, toggleFavorite, error: favError } = useFavorites();
 
+  // Load all activities from the database on mount
   useEffect(() => {
     api.activities()
       .then((data) => setActivities(data.activities || []))

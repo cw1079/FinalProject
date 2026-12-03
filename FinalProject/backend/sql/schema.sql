@@ -1,11 +1,8 @@
--- GameMatch/sql/schema.sql
--- Project: GameMatch - CS340 Final Project
--- Author: Luis
--- Course: CS340 - Introduction to Databases
--- Date: 2026-12-03
--- Purpose: Database schema definition with constraints and relationships.
+-- Database schema definition for GameMatch.
+-- Includes tables for users, activity categories, activities, favorites, and sessions.
+-- Defines constraints and relationships to ensure data integrity.
 
--- users: registered accounts. Passwords are stored ONLY as hashes.
+-- users: registered accounts. Passwords are stored ONLY AND ALWAYS as hashes to prevent them from being brute-forced.
 CREATE TABLE IF NOT EXISTS users (
   user_id       INT           NOT NULL AUTO_INCREMENT,
   username      VARCHAR(50)   NOT NULL,
@@ -27,7 +24,7 @@ CREATE TABLE IF NOT EXISTS categories (
   CONSTRAINT uq_categories_name UNIQUE (category_name)
 );
 
--- activities: each game/leisure activity. Belongs to exactly one category
+-- activities: each activity belongs to exactly one category
 -- (many-to-one). ENUM values match the frontend's preference options.
 CREATE TABLE IF NOT EXISTS activities (
   activity_id       INT           NOT NULL AUTO_INCREMENT,

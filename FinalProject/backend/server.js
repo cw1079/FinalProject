@@ -1,11 +1,8 @@
 /**
- * GameMatch-BackEnd/server.js
- * 
  * Main Express server for GameMatch.
- * Author: Luis
- * Course: CS340 - Introduction to Databases
- * Date: 2026-12-03
- * Contribution: 100%
+ * This file sets up the backend infrastructure, including sessions, CORS,
+ * database connection, and all API endpoints for user authentication,
+ * activity discovery, and user favorites.
  */
 
 require('dotenv').config();
@@ -55,9 +52,13 @@ app.use(
 );
 
 /**
- * AUTH ROUTES
+ * AUTHENTICATION ROUTES
  */
 
+/**
+ * POST /api/auth/register
+ * Creates a new user account. Hashes the password and initializes a session.
+ */
 app.post('/api/auth/register', async (req, res, next) => {
   try {
     const username = clean(req.body.username);
@@ -91,6 +92,10 @@ app.post('/api/auth/register', async (req, res, next) => {
   }
 });
 
+/**
+ * POST /api/auth/login
+ * Authenticates a user and starts a session.
+ */
 app.post('/api/auth/login', async (req, res, next) => {
   try {
     const username = clean(req.body.username);
@@ -118,6 +123,10 @@ app.post('/api/auth/login', async (req, res, next) => {
   }
 });
 
+/**
+ * POST /api/auth/logout
+ * Destroys the current session and clears the auth cookie.
+ */
 app.post('/api/auth/logout', (req, res, next) => {
   req.session.destroy((err) => {
     if (err) return next(err);
@@ -126,6 +135,10 @@ app.post('/api/auth/logout', (req, res, next) => {
   });
 });
 
+/**
+ * GET /api/auth/me
+ * Returns the currently logged-in user's profile information.
+ */
 app.get('/api/auth/me', async (req, res, next) => {
   try {
     if (!req.session.userId) return res.status(401).json({ error: 'Not logged in.' });
@@ -141,9 +154,13 @@ app.get('/api/auth/me', async (req, res, next) => {
 });
 
 /**
- * ACTIVITY ROUTES
+ * ACTIVITY & CATEGORY ROUTES
  */
 
+/**
+ * GET /api/categories
+ * Returns a list of all activity categories.
+ */
 app.get('/api/categories', async (req, res, next) => {
   try {
     const [rows] = await pool.query(
@@ -155,6 +172,10 @@ app.get('/api/categories', async (req, res, next) => {
   }
 });
 
+/**
+ * GET /api/activities
+ * Returns a list of all activities with their category information.
+ */
 app.get('/api/activities', async (req, res, next) => {
   try {
     const [rows] = await pool.query(
@@ -169,6 +190,10 @@ app.get('/api/activities', async (req, res, next) => {
   }
 });
 
+/**
+ * GET /api/activities/:id
+ * Returns detailed information for a specific activity.
+ */
 app.get('/api/activities/:id', async (req, res, next) => {
   const activityId = toPositiveInt(req.params.id);
   if (!activityId) return res.status(400).json({ error: 'Invalid activity ID.' });
@@ -188,6 +213,11 @@ app.get('/api/activities/:id', async (req, res, next) => {
   }
 });
 
+/**
+ * POST /api/recommend
+ * The core recommendation engine. Calculates a score for each activity based on user
+ * preferences (setting, social style, energy, time) and returns the top 12 matches.
+ */
 app.post('/api/recommend', requireAuth, async (req, res, next) => {
   try {
     const { setting_pref, social_pref, energy_pref } = req.body;
@@ -233,6 +263,10 @@ app.post('/api/recommend', requireAuth, async (req, res, next) => {
  * FAVORITE & PROFILE ROUTES
  */
 
+/**
+ * GET /api/favorites
+ * Returns all activities favorited by the current user.
+ */
 app.get('/api/favorites', requireAuth, async (req, res, next) => {
   try {
     const [rows] = await pool.query(
@@ -251,6 +285,10 @@ app.get('/api/favorites', requireAuth, async (req, res, next) => {
   }
 });
 
+/**
+ * POST /api/favorites/:id
+ * Saves an activity to the user's favorites.
+ */
 app.post('/api/favorites/:id', requireAuth, async (req, res, next) => {
   try {
     const activityId = toPositiveInt(req.params.id);
@@ -265,6 +303,10 @@ app.post('/api/favorites/:id', requireAuth, async (req, res, next) => {
   }
 });
 
+/**
+ * DELETE /api/favorites/:id
+ * Removes an activity from the user's favorites.
+ */
 app.delete('/api/favorites/:id', requireAuth, async (req, res, next) => {
   try {
     const activityId = toPositiveInt(req.params.id);
@@ -281,6 +323,10 @@ app.delete('/api/favorites/:id', requireAuth, async (req, res, next) => {
   }
 });
 
+/**
+ * PUT /api/profile
+ * Updates the user's email or password.
+ */
 app.put('/api/profile', requireAuth, async (req, res, next) => {
   try {
     const email = clean(req.body.email).toLowerCase();
@@ -306,6 +352,10 @@ app.put('/api/profile', requireAuth, async (req, res, next) => {
 
 /**
  * REPORT ROUTE (Rubric: returns MySQL query results as HTML)
+ */
+/**
+ * GET /api/admin/report
+ * Administrative route that returns an HTML table showing activity counts per category.
  */
 app.get('/api/admin/report', async (req, res, next) => {
   try {
