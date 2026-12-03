@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GameMatch — Statement of Ranking</title>
+</head>
+<body>
+
+  <h1>GameMatch — Statement of Ranking</h1>
+  <p>Team of three. Each member states their percentage of overall effort and lists the exact tasks they handled.</p>
+
+  <hr>
+
+  <!-- ============================================================ -->
+  <!-- MEMBER 1 — FRONT-END DEVELOPMENT                              -->
+  <!-- ============================================================ -->
+
+  <h2>Member 1: Samuel Duro-Aina</h2>
+
+  <p>
+    My teammates and I agree that I handled about<strong>30%</strong> of the overall project
+    (Front-End Development). My specific tasks included:
+  </p>
+
+  <ol>
+    <li>
+      <strong>Task 1: I designed and implemented the React front-end application</strong>
+      — scaffolded the project with Vite and React 18, set up React Router with nine routes
+      (<code>/</code>, <code>/register</code>, <code>/login</code>, <code>/preferences</code>,
+      <code>/results</code>, <code>/activities</code>, <code>/favorites</code>,
+      <code>/profile</code>, <code>404</code>), and configured the Vite dev proxy to forward
+      <code>/api/*</code> requests to the Node.js middleware server on port 3000.
+    </li>
+
+
+    <li>
+      <strong>Task 2: I built the preference form and recommendation results UI</strong>
+      — implemented <code>Preferences.jsx</code> with a two-column responsive form (setting,
+      social style, energy level, available time in minutes, optional category dropdown
+      populated from <code>GET /api/categories</code>), JSON submission to
+      <code>POST /api/recommend</code>, and navigation state passing; implemented
+      <code>Results.jsx</code> to render the returned ranked activities as a responsive
+      card grid, with a visible score badge on each card showing the weighted rank the
+      middleware returned.
+    </li>
+
+
+
+    <li>
+      <strong>Task 3: I designed and implemented the dark cinematic home page</strong>
+      — built the full-bleed landing page using a React hero component with a chess-themed
+      background image, a radial vignette overlay for text legibility, a gradient-clipped
+      headline, animated scroll cue, and an immersive <code>useScrollProgress</code> hook
+      that fades and lifts the hero as the user scrolls. Below the hero I built the feature
+      strip, three long-form story sections with alternating layout, a background-parallax
+      band containing the grandmaster photograph, a "How it works" four-step block, and a
+      closing call-to-action — all wired together with a reusable <code>Reveal</code>
+      component (IntersectionObserver, fires once) so each section animates in on first
+      view.
+    </li>
+
+    <li>
+      <strong>Task 4: I created the shared visual design system and themed every non-home page</strong>
+      with a vibrant light theme (peach/lavender/mint radial
+      background) (<code>.app-light</code> / <code>.app-landing</code>) so the home
+      page and the app pages share one codebase with two distinct aesthetics.
+    </li>
+
+  </ol>
+
+  <hr>
+
+  <!-- ============================================================ -->
+  <!-- MEMBER 2 — MIDDLEWARE (NODE.JS SERVER)                        -->
+  <!-- ============================================================ -->
+
+  <h2>Member 2: [Teammate Full Name Here]</h2>
+
+  <p>
+    My teammates and I agree that I handled <strong>33%</strong> of the overall project
+    (Middleware — Node.js Server). My specific tasks included:
+  </p>
+
+  <ol>
+    <li><strong>Task 1:</strong> [Replace with exact details]</li>
+    <li><strong>Task 2:</strong> [Replace with exact details]</li>
+    <li><strong>Task 3:</strong> [Replace with exact details]</li>
+  </ol>
+
+  <hr>
+
+  <!-- ============================================================ -->
+  <!-- MEMBER 3 — BACKEND (CLOUD SQL DATABASE)                       -->
+  <!-- ============================================================ -->
+
+  <h2>Member 3: [Teammate Full Name Here]</h2>
+
+  <p>
+    My teammates and I agree that I handled <strong>33%</strong> of the overall project
+    (Backend — Cloud SQL Database). My specific tasks included:
+  </p>
+
+  <ol>
+    <li><strong>Task 1:</strong> [Replace with exact details]</li>
+    <li><strong>Task 2:</strong> [Replace with exact details]</li>
+    <li><strong>Task 3:</strong> [Replace with exact details]</li>
+  </ol>
+
+  <hr>
+
+  <p><em>
+    The percentages stated above were mutually agreed upon by all three team members and
+    together sum to 100%.
+  </em></p>
+
+</body>
+</html>
